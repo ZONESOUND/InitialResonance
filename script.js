@@ -1,4 +1,4 @@
-var socket = io(window.INITIAL_RESONANCE_SERVER_URL || window.location.origin)
+var socket = io(window.INITIAL_RESONANCE_SERVER_URL || "https://initialresonance-relay.zonesoundcreative.workers.dev")
 socket.on('connect', function(s) {
   console.log('connect to server!');
 })
