@@ -1,4 +1,4 @@
-var socket = io("https://initialresonance.zeabur.app/")
+var socket = io(window.INITIAL_RESONANCE_SERVER_URL || window.location.origin)
 socket.on('connect', function(s) {
   console.log('connect to server!');
 })
