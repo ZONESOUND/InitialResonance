@@ -2,8 +2,8 @@
 const Max      = require("max-api");
 const ioClient = require("socket.io-client");
 
-// 換成你在 Zeabur 綁定的子網域
-const SOCKET_URL = "https://initialresonance.zeabur.app";
+// Set INITIAL_RESONANCE_SERVER_URL to override the local relay address.
+const SOCKET_URL = process.env.INITIAL_RESONANCE_SERVER_URL || "http://127.0.0.1:18790";
 
 Max.post(`Connecting to ${SOCKET_URL} …`);
 const socket = ioClient(SOCKET_URL, {
@@ -14,7 +14,7 @@ const socket = ioClient(SOCKET_URL, {
 
 // 連線成功
 socket.on("connect", () => {
-  Max.post("✅ Connected to Zeabur Socket.io");
+  Max.post("✅ Connected to Socket.IO relay");
 });
 
 // 只取出第一個 args 裡的 value 並直接 outlet
