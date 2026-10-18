@@ -2,8 +2,8 @@
 const Max      = require("max-api");
 const ioClient = require("socket.io-client");
 
-// Set INITIAL_RESONANCE_SERVER_URL to override the local relay address.
-const SOCKET_URL = process.env.INITIAL_RESONANCE_SERVER_URL || "http://127.0.0.1:18790";
+// Set INITIAL_RESONANCE_SERVER_URL to override the cloud relay address.
+const SOCKET_URL = process.env.INITIAL_RESONANCE_SERVER_URL || "https://initialresonance-relay.zonesoundcreative.workers.dev";
 
 Max.post(`Connecting to ${SOCKET_URL} …`);
 const socket = ioClient(SOCKET_URL, {
